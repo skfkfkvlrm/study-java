@@ -9,7 +9,7 @@
     <link rel="stylesheet" th:href="@{/admin/css/custom.css}">
     <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
     <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
-    <script th:src="@{/admin/js/custom.js}"></script>
+    <script defer th:src="@{/admin/js/custom.js}"></script>
 </head>
 <body class="nav-md">
 <div class="container body">
@@ -19,7 +19,7 @@
                 <div class="navbar nav_title" style="border: 0;">
                     <a th:href="@{/admin/dashboard}" class="site_title">
                         <i class="fa fa-user"></i>
-                            <span>관리자 홈</span>
+                        <span>관리자 홈</span>
                     </a>
                 </div>
                 <div class="clearfix"></div>
@@ -29,14 +29,32 @@
                         <h3>Mac shop</h3>
                         <ul class="nav side-menu">
                             <li>
-                                <a>
+                                <a data-bs-toggle="collapse" href="#productMenu">
                                     <i class="fa fa-cube"></i>
-                                        <span class="fa fa-chevron-down"></span>
-                                            제품 관리
+                                    <span class="fa fa-chevron-down"></span>
+                                    제품 관리
                                 </a>
-                                <ul class="nav child_menu">
+                                <ul class="nav child_menu collapse" id="productMenu"
+                                    th:classappend="${activeMenu == 'product'} ? 'show' : ''">
                                     <li><a th:href="@{/admin/product/all}">목록</a></li>
                                     <li><a th:href="@{/admin/product/addProduct}">제품 추가</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="menu_section">
+                        <h3>Notification</h3>
+                        <ul class="nav side-menu">
+                            <li>
+                                <a data-bs-toggle="collapse" href="#notificationMenu">
+                                    <i class="fa fa-cube"></i>
+                                    <span class="fa fa-chevron-down"></span>
+                                    공지 관리
+                                </a>
+                                <ul class="nav child_menu collapse" id="notificationMenu"
+                                    th:classappend="${activeMenu == 'notification'} ? 'show' : ''">
+                                    <li><a th:href="@{/admin/noti/all}">목록</a></li>
+                                    <li><a th:href="@{/admin/noti/addNoti}">공지 추가</a></li>
                                 </ul>
                             </li>
                         </ul>

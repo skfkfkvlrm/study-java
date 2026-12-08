@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="~{admin/fragments/header :: head}">
+    <meta charset="UTF-8">
+</head>
+<body>
+<div th:replace="~{admin/fragments/header::top-menu}"></div><br/>
+<div class="right_col">
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>공지 목록</h2>
+                </div>
+                <div class="x_content">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                            <tr class="heading">
+                                <th>순번</th>
+                                <th>내용</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="even" th:each="notification:${notifications}">
+                                <td>
+                                    <span th:text="${notification.id}">1</span>
+                                </td>
+                                <td>
+                                    <span th:text="${notification.message}">싸다싸</span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{admin/fragments/footer::footer}"></div>
+</body>
+</html>

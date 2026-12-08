@@ -1,6 +1,7 @@
 package com.oraclejava.macboot.admin.controller;
 
 import com.oraclejava.macboot.admin.controller.parent.AdminAbstractController;
+import com.oraclejava.macboot.admin.form.ProductForm;
 import com.oraclejava.macboot.config.annotation.AdminController;
 import com.oraclejava.macboot.persistence.repository.macshop.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,5 +24,11 @@ public class ProductController extends AdminAbstractController {
         model.addAttribute("products", productRepository.findAll());
         model.addAttribute("activeMenu", "product");
         return "admin/product/all";
+    }
+
+    @RequestMapping("/addProduct")
+    public String addProduct(ProductForm productForm, Model model) {
+        model.addAttribute("activeMenu", "product");
+        return "admin/product/addProduct";
     }
 }

@@ -16,6 +16,7 @@ public class NotificationController extends AdminAbstractController {
     @RequestMapping
     public String all(Model model) {
         model.addAttribute("notifications", notificationRepository.findAll());
-        return "all_1";
+        model.addAttribute("activeMenu", "notification");
+        return "/admin/notification/all";
     }
 }

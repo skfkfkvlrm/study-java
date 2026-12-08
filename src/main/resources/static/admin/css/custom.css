@@ -731,8 +731,14 @@ a:focus {
     text-decoration: none;
     background: transparent
 }
-.nav.child_menu {
-    display: none
+.nav.child_menu.collapse.show {
+    display: block;
+}
+.nav.child_menu.collapse:not(.show) {
+    display: none;
+}
+.nav.child_menu.collapsing {
+    display: block;
 }
 .nav.child_menu li:hover,
 .nav.child_menu li.active {

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="~{admin/fragments/header :: head}">
+    <meta charset="UTF-8">
+</head>
+<body>
+<div th:replace="~{admin/fragments/header::top-menu}"></div><br/>
+<div class="right_col">
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>제품 목록</h2>
+                </div>
+                <div class="x_content">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                            <tr class="heading">
+                                <th>순번</th>
+                                <th>제목</th>
+                                <th>가격(단위:원)</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="even" th:each="product:${products}">
+                                <td>
+                                    <span th:text="${product.id}">1</span>
+                                </td>
+                                <td>
+                                    <span th:text="${product.title}">갤북 싸게 팜</span>
+                                </td>
+                                <td>
+                                    <span th:text="${product.price}">1000만원</span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{admin/fragments/footer::footer}"></div>
+</body>
+</html>

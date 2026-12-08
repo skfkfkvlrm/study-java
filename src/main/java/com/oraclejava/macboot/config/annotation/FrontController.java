@@ -1,5 +1,6 @@
 package com.oraclejava.macboot.config.annotation;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 
 import java.lang.annotation.ElementType;
@@ -10,5 +11,6 @@ import java.lang.annotation.Target;
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 @Controller
+@PreAuthorize("hasRole('USER')")
 public @interface FrontController {
 }

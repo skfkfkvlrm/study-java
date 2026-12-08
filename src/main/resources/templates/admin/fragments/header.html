@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>맥부트 관리자 화면</title>
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
-    <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/font-awesome.css}">
+    <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
     <link rel="stylesheet" th:href="@{/admin/css/custom.css}">
+    <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/admin/js/custom.js}"></script>
 </head>
 <body class="nav-md">
 <div class="container body">
@@ -15,9 +18,8 @@
             <div class="left_col scroll-view">
                 <div class="navbar nav_title" style="border: 0;">
                     <a th:href="@{/admin/dashboard}" class="site_title">
-                        <i class="fa fa-user">
+                        <i class="fa fa-user"></i>
                             <span>관리자 홈</span>
-                        </i>
                     </a>
                 </div>
                 <div class="clearfix"></div>
@@ -28,7 +30,7 @@
                         <ul class="nav side-menu">
                             <li>
                                 <a>
-                                    <i class="fa fa-cude"></i>
+                                    <i class="fa fa-cube"></i>
                                         <span class="fa fa-chevron-down"></span>
                                             제품 관리
                                 </a>

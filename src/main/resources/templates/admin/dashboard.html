@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head th:replace="~{admin/fragments/header :: head}">
     <meta charset="UTF-8">
     <title>Title</title>
 </head>
 <body>
-<h1>dashboard</h1>
+<div th:replace="~{admin/fragments/header::top-menu}"></div>dashboard<br/>
 <img src="https://www.google.com/logos/doodles/2026/seasonal-holidays-2026-6753651837111024.2-law.gif" alt="구글 로고">
+<div th:replace="~{admin/fragments/footer::footer}"></div>
 </body>
 </html>

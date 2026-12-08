@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>맥부트 관리자 화면</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/font-awesome.css}">
+    <link rel="stylesheet" th:href="@{/admin/css/custom.css}">
+</head>
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+        <div th:fragment="top-menu" class="col-md-3 left_col">
+            <div class="left_col scroll-view">
+                <div class="navbar nav_title" style="border: 0;">
+                    <a th:href="@{/admin/dashboard}" class="site_title">
+                        <i class="fa fa-user">
+                            <span>관리자 홈</span>
+                        </i>
+                    </a>
+                </div>
+                <div class="clearfix"></div>
+                <br/>
+                <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
+                    <div class="menu_section">
+                        <h3>Mac shop</h3>
+                        <ul class="nav side-menu">
+                            <li>
+                                <a>
+                                    <i class="fa fa-cude"></i>
+                                        <span class="fa fa-chevron-down"></span>
+                                            제품 관리
+                                </a>
+                                <ul class="nav child_menu">
+                                    <li><a th:href="@{/admin/product/all}">목록</a></li>
+                                    <li><a th:href="@{/admin/product/addProduct}">제품 추가</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

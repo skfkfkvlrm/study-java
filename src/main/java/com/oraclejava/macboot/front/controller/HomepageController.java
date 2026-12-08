@@ -1,11 +1,11 @@
 package com.oraclejava.macboot.front.controller;
 
+import com.oraclejava.macboot.config.annotation.FrontController;
 import com.oraclejava.macboot.front.controller.parent.FrontAbstractController;
-import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-@Controller
+@FrontController
 public class HomepageController extends FrontAbstractController {
     @RequestMapping("/")
     public String index(Model model) {

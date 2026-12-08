@@ -1,10 +1,10 @@
 package com.oraclejava.macboot.admin.controller;
 
 import com.oraclejava.macboot.admin.controller.parent.AdminAbstractController;
-import org.springframework.stereotype.Controller;
+import com.oraclejava.macboot.config.annotation.AdminController;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-@Controller
+@AdminController
 @RequestMapping("/admin")
 public class DashedController extends AdminAbstractController {
     @RequestMapping

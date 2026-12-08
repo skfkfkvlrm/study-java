@@ -7,16 +7,15 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @AdminController
-@RequestMapping("/admin/noti")
+@RequestMapping("/admin/notification")
 public class NotificationController extends AdminAbstractController {
     private final NotificationRepository notificationRepository;
     public NotificationController(NotificationRepository notificationRepository) {
         this.notificationRepository = notificationRepository;
     }
-    @RequestMapping("/all")
+    @RequestMapping
     public String all(Model model) {
         model.addAttribute("notifications", notificationRepository.findAll());
-        model.addAttribute("activeMenu","noti");
         return "admin/notification/all";
     }
 }

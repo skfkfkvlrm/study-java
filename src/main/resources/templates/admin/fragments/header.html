@@ -46,15 +46,14 @@
                         <h3>Notification</h3>
                         <ul class="nav side-menu">
                             <li>
-                                <a data-bs-toggle="collapse" href="#notiMenu">
+                                <a data-bs-toggle="collapse" href="#notificationMenu">
                                     <i class="fa fa-desktop"></i>
                                     <span class="fa fa-chevron-down"></span>
                                     공지 관리
                                 </a>
-                                <ul class="nav child_menu collapse" id="notiMenu"
-                                    th:classappend="${activeMenu == 'noti'} ? 'show' : ''">
-                                    <li><a th:href="@{/admin/noti/all}">목록</a></li>
-                                    <li><a th:href="@{/admin/noti/addNoti}">공지 추가</a></li>
+                                <ul class="nav child_menu collapse" id="notificationMenu"
+                                    th:classappend="${activeMenu == 'notifications'} ? 'show' : ''">
+                                    <li><a th:href="@{/admin/notification}">목록</a></li>
                                 </ul>
                             </li>
                         </ul>

@@ -1,9 +1,6 @@
 package com.oraclejava.macboot.persistence.entity.noti;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
@@ -13,5 +10,6 @@ public class Notification {
     @GeneratedValue(strategy= GenerationType.AUTO)
     private int id;
     private String message;
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private NotificationStatus status;
 }

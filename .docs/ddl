@@ -1,0 +1,103 @@
+show tables;
+
+-- create
+
+create table role
+(
+    id   bigint       not null auto_increment primary key,
+    role varchar(255) not null unique
+);
+
+CREATE TABLE app_user
+(
+    id         bigint       not null auto_increment primary key,
+    email      varchar(255) not null unique,
+    password   varchar(255) not null,
+    first_name varchar(255),
+    last_name  varchar(255),
+    active     boolean      not null
+);
+
+CREATE TABLE user_roles
+(
+    user_id  bigint not null,
+    roles_id bigint not null,
+    primary key (user_id, roles_id),
+    constraint fk_user foreign key (user_id) references app_user (id),
+    constraint fk_role foreign key (roles_id) references role (id)
+);
+
+CREATE TABLE product
+(
+    id    bigint auto_increment primary key,
+    price double       not null,
+    title varchar(255) not null
+);
+
+CREATE TABLE notification
+(
+    id      bigint auto_increment primary key,
+    message varchar(255) not null,
+    status  varchar(255) not null
+);
+
+-- insert
+
+INSERT INTO role(id, role)
+VALUES (1, 'ROLE_USER'),
+       (2, 'ROLE_ADMIN'),
+       (3, 'ROLE_DEVELOPER');
+
+INSERT INTO app_user(id, active, email, password, first_name, last_name)
+VALUES (1, 1, 'hong@naver.com', '1234', 'hong', 'gildong');
+
+INSERT INTO user_roles(user_id, roles_id)
+VALUES (1, 1),
+       (1, 2);
+
+INSERT INTO user_roles(user_id, roles_id)
+VALUES (2, 1);
+
+INSERT INTO product(id, price, title)
+VALUES (1, 1200000, '맥북프로 M1 1TB'),
+       (2, 500000, '맥북프로 2017 13 512GB');
+
+INSERT INTO notification(id, message, status)
+VALUES (1, '공지사항입니다', 'NEW'),
+       (2, '우나나', 'NEW'),
+       (3, '이야하!!!', 'NEW');
+
+-- select
+
+SELECT *
+FROM role;
+SELECT *
+FROM app_user;
+SELECT *
+FROM user_roles;
+SELECT *
+FROM product;
+SELECT *
+FROM notification;
+
+SELECT email, password, active
+FROM app_user
+WHERE email = 'hong@naver.com';
+
+SELECT email, password, active
+FROM app_user
+WHERE email = 'hong@gamil.com';
+
+SELECT au.email, r.role
+FROM app_user au
+         JOIN user_roles ur ON au.id = ur.user_id
+         JOIN role r ON ur.roles_id = r.id
+WHERE au.email = 'hong@naver.com';
+
+SELECT au.email, r.role
+FROM app_user au
+         JOIN user_roles ur ON au.id = ur.user_id
+         JOIN role r ON ur.roles_id = r.id
+WHERE au.email = 'hong@gamil.com';
+
+DROP TABLE notification;

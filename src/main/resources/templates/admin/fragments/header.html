@@ -53,7 +53,8 @@
                                 </a>
                                 <ul class="nav child_menu collapse" id="notificationMenu"
                                     th:classappend="${activeMenu == 'notification'} ? 'show' : ''">
-                                    <li><a th:href="@{/admin/notification}">목록</a></li>
+                                    <li><a th:href="@{/admin/notification/all}">목록</a></li>
+                                    <li><a th:href="@{/admin/notification/addNoti}">공지 추가</a></li>
                                 </ul>
                             </li>
                         </ul>

@@ -5,4 +5,5 @@ public enum NotificationStatus {
     IN_PROGRESS,
     COMPLETED,
     FAILED,
+    DELETED
 }

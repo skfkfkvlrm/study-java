@@ -8,7 +8,7 @@ import lombok.Data;
 @Data
 public class Notification {
     @Id
-    @GeneratedValue(strategy= GenerationType.AUTO)
+    @GeneratedValue(strategy= GenerationType.IDENTITY)
     private int id;
     @NotEmpty
     private String message;

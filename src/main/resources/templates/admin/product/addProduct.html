@@ -18,6 +18,7 @@
                     </ul>
                 </div>
                 <div class="x_content">
+                    <!--/*@thymesVar id="productForm" type="com.oraclejava.macboot.admin.form.ProductForm"*/-->
                     <form th:action="@{/admin/product/addProduct}"
                           th:object="${productForm}" method="post"
                           class="form-horizontal">

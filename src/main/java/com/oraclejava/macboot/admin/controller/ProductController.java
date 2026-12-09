@@ -29,13 +29,13 @@ public class ProductController extends AdminAbstractController {
     public String all(Model model) {
         model.addAttribute("products", productRepository.findAll());
         model.addAttribute("activeMenu", "product");
-        return "admin/product/all";
+        return "/admin/product/all";
     }
 
     @RequestMapping("/addProduct")
     public String addProduct(ProductForm productForm, Model model) {
         model.addAttribute("activeMenu", "product");
-        return "admin/product/addProduct";
+        return "/admin/product/addProduct";
     }
 
     @PostMapping("/addProduct")

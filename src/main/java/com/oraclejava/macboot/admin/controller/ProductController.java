@@ -27,7 +27,7 @@ public class ProductController extends AdminAbstractController {
 
     @RequestMapping("/all")
     public String all(Model model) {
-        model.addAttribute("products", productRepository.findAll());
+        model.addAttribute("products", productService.findAllProducts());
         model.addAttribute("activeMenu", "product");
         return "/admin/product/all";
     }

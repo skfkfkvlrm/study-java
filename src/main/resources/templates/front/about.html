@@ -1,13 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+<head th:replace="~{front/fragments/header::head}">
 </head>
 <body>
-<h1>자기소개</h1><br/>
-<p>이름: ${name}</p><br/>
+<div th:replace="~{front/fragments/header::main-menu}">회사 소개</div><br/>
 <img src="https://lh3.googleusercontent.com/a/ACg8ocL4ts7fwFhjCmfuCDAUMFGz49q34rwHTugZgSD4zGJz3NF4p03N=s288-c-no" alt="구글 프로필"/><br/>
-<a href="/">돌아가기</a>
 </body>
 </html>

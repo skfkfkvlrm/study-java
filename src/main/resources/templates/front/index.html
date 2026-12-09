@@ -1,12 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th:="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{front/fragments/header::head}">
 </head>
 <body>
-<p>hello 천사무엘</p><br/>
-<img src="https://img.danuri.io/catalog-image/209/215/013/79819cf9e73e4ebab52de4af89f7357a.jpg?shrink=340:*"/><br>
-<a href="/about">자기소개</a>
+<div th:replace="~{front/fragments/header::main-menu}"></div>
+<img src="https://img.danuri.io/catalog-image/209/215/013/79819cf9e73e4ebab52de4af89f7357a.jpg?shrink=340:*" alt="아이폰" style="padding: 70px 20px" /><br>
 </body>
 </html>

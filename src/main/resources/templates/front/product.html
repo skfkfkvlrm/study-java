@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{front/fragments/header::head}">
+</head>
+<body>
+<div  th:replace="~{front/fragments/header::main-menu}"></div>
+<section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-center text-center">
+        <h1 class="mt-20 text-4xl font-bold">맥북 목록</h1>
+        <div class="overflow-x-auto w-full mt-8">
+            <table class="min-w-full divide-y divide-gray200 shadow-md rounded-lg">
+                <thead class="bg-gray-800 text-white">
+                <tr>
+                    <th class="px-6 py-3 text-center text-sm font-semibold tracking-wider">제품명</th>
+                    <th class="px-6 py-3 text-center text-sm font-semibold tracking-wider">가격</th>
+                </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                <tr th:each="product : ${products}">
+                    <td class="px-6 py-4 whitespace-nowrap" th:text="${product.title}">맥북 상태 최상!</td>
+                    <td class="px-6 py-4 whitespace-nowrap" th:text="${product.price}">700만워</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

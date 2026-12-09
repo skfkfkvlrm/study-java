@@ -6,10 +6,12 @@ import com.oraclejava.macboot.common.service.notification.api.NotificationServic
 import com.oraclejava.macboot.config.annotation.AdminController;
 import com.oraclejava.macboot.persistence.repository.notification.NotificationRepository;
 import jakarta.validation.Valid;
+import org.springframework.data.repository.query.Param;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @AdminController
 @RequestMapping("/admin/notification")
@@ -22,7 +24,7 @@ public class NotificationController extends AdminAbstractController {
     }
     @RequestMapping("/all")
     public String all(Model model) {
-        model.addAttribute("notifications", notificationRepository.findAll());
+        model.addAttribute("notifications", notificationService.findNewNotifications());
         model.addAttribute("activeMenu", "notification");
         return "/admin/notification/all";
     }
@@ -36,6 +38,11 @@ public class NotificationController extends AdminAbstractController {
         if (!bindingResult.hasErrors()) {
             notificationService.saveNotification(notificationForm);
         }
+        return redirect("/admin/notification/all");
+    }
+    @RequestMapping("/delete")
+    public String deleteNotification(@RequestParam Long notificationId) {
+        notificationService.deleteNotification(notificationId);
         return redirect("/admin/notification/all");
     }
 }

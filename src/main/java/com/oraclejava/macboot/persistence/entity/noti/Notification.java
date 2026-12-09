@@ -14,7 +14,7 @@ import lombok.Data;
 public class Notification {
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
-    private int id;
+    private Long id;
     @NotEmpty
     private String message;
     @Enumerated(EnumType.STRING)

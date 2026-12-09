@@ -8,6 +8,8 @@ import com.oraclejava.macboot.persistence.repository.notification.NotificationRe
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class NotificationServiceImpl implements NotificationService {
     private NotificationRepository notificationRepository;
@@ -20,6 +22,18 @@ public class NotificationServiceImpl implements NotificationService {
         Notification notification = new Notification();
         notification.setMessage(notificationForm.getMessage());
         notification.setStatus(NotificationStatus.NEW);
+        notificationRepository.save(notification);
+    }
+
+    @Override
+    public List<Notification> findNewNotifications() {
+        return notificationRepository.findAllByStatus(NotificationStatus.NEW);
+    }
+
+    @Override
+    public void deleteNotification(Long notificationId) {
+        Notification notification = notificationRepository.getReferenceById(notificationId);
+        notification.setStatus(NotificationStatus.DELETED);
         notificationRepository.save(notification);
     }
 }

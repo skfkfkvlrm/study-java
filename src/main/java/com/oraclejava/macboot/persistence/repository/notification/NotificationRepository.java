@@ -1,7 +1,7 @@
 package com.oraclejava.macboot.persistence.repository.notification;
 
-import com.oraclejava.macboot.persistence.entity.noti.Notification;
-import com.oraclejava.macboot.persistence.entity.noti.NotificationStatus;
+import com.oraclejava.macboot.persistence.entity.notification.Notification;
+import com.oraclejava.macboot.persistence.entity.notification.NotificationStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

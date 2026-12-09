@@ -2,8 +2,8 @@ package com.oraclejava.macboot.common.service.notification;
 
 import com.oraclejava.macboot.admin.form.NotificationForm;
 import com.oraclejava.macboot.common.service.notification.api.NotificationService;
-import com.oraclejava.macboot.persistence.entity.noti.Notification;
-import com.oraclejava.macboot.persistence.entity.noti.NotificationStatus;
+import com.oraclejava.macboot.persistence.entity.notification.Notification;
+import com.oraclejava.macboot.persistence.entity.notification.NotificationStatus;
 import com.oraclejava.macboot.persistence.repository.notification.NotificationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

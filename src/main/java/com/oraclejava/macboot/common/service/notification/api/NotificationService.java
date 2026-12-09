@@ -1,7 +1,7 @@
 package com.oraclejava.macboot.common.service.notification.api;
 
 import com.oraclejava.macboot.admin.form.NotificationForm;
-import com.oraclejava.macboot.persistence.entity.noti.Notification;
+import com.oraclejava.macboot.persistence.entity.notification.Notification;
 
 import java.util.List;
 

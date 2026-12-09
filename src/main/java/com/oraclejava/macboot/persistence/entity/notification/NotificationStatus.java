@@ -1,4 +1,4 @@
-package com.oraclejava.macboot.persistence.entity.noti;
+package com.oraclejava.macboot.persistence.entity.notification;
 
 public enum NotificationStatus {
     NEW,

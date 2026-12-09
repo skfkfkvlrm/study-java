@@ -9,4 +9,5 @@ public interface NotificationService {
     void saveNotification(NotificationForm notificationForm);
     List<Notification> findNewNotifications();
     void deleteNotification(Long notificationId);
+    List<Notification> findAllNotifications();
 }

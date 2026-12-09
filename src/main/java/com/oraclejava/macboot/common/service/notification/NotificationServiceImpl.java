@@ -36,4 +36,9 @@ public class NotificationServiceImpl implements NotificationService {
         notification.setStatus(NotificationStatus.DELETED);
         notificationRepository.save(notification);
     }
+
+    @Override
+    public List<Notification> findAllNotifications() {
+        return notificationRepository.findAllByStatus(NotificationStatus.NEW);
+    }
 }

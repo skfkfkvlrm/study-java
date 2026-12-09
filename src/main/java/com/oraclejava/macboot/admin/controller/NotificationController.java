@@ -36,6 +36,6 @@ public class NotificationController extends AdminAbstractController {
         if (!bindingResult.hasErrors()) {
             notificationService.saveNotification(notificationForm);
         }
-        return redirect("/admin/notification");
+        return redirect("/admin/notification/all");
     }
 }

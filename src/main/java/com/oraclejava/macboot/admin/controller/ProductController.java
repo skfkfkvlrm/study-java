@@ -43,6 +43,6 @@ public class ProductController extends AdminAbstractController {
         if (!bindingResult.hasErrors()) {
             productService.saveProduct(productForm);
         }
-        return redirect("/admin/product");
+        return redirect("/admin/product/all");
     }
 }

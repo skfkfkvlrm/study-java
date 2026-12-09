@@ -6,7 +6,6 @@ import com.oraclejava.macboot.common.service.notification.api.NotificationServic
 import com.oraclejava.macboot.config.annotation.AdminController;
 import com.oraclejava.macboot.persistence.repository.notification.NotificationRepository;
 import jakarta.validation.Valid;
-import org.springframework.data.repository.query.Param;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.PostMapping;

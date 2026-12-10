@@ -7,8 +7,11 @@ import com.oraclejava.macboot.persistence.entity.page.Page;
 import com.oraclejava.macboot.persistence.entity.page.PageText;
 import com.oraclejava.macboot.persistence.repository.page.PageRepository;
 import com.oraclejava.macboot.persistence.repository.page.PageTextRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class PageServiceImpl implements PageService {
@@ -38,5 +41,15 @@ public class PageServiceImpl implements PageService {
         pageText.setType(pageText.getType());
         pageText.setPage(page);
         pageTextRepository.save(pageText);
+    }
+
+    @Override
+    public void updatePageText(String identity, String content) {
+        pageTextRepository.findByIdentity(identity).ifPresentOrElse(pageText -> {
+            pageText.setContent(content);
+            pageTextRepository.save(pageText);
+        }, () -> {
+            throw new EntityNotFoundException("해당 id의 페이지를 찾을 수 없습니다. id: " + identity);
+        });
     }
 }

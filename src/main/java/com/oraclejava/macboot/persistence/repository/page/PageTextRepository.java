@@ -8,5 +8,5 @@ import java.util.Optional;
 
 @Repository
 public interface PageTextRepository extends JpaRepository<PageText, Long> {
-    Optional<PageText> getByIdentity(String identity);
+    Optional<PageText> findByIdentity(String identity);
 }

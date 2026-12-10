@@ -11,7 +11,12 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
+
+import static java.util.stream.Collectors.toMap;
 
 @Service
 public class PageServiceImpl implements PageService {
@@ -51,5 +56,14 @@ public class PageServiceImpl implements PageService {
         }, () -> {
             throw new EntityNotFoundException("해당 id의 페이지를 찾을 수 없습니다. id: " + identity);
         });
+    }
+
+    @Override
+    public Map<String, String> createPageTextMap(Optional<Page> pageOptional) {
+        return pageOptional.map(this::mapPage).orElseGet(Collections::emptyMap);
+    }
+
+    private Map<String, String> mapPage(Page page) {
+        return page.getPageTexts().stream().collect(Collectors.toMap(PageText::getIdentity,PageText::getContent));
     }
 }

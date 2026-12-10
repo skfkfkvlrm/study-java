@@ -3,7 +3,10 @@
 <head th:replace="~{front/fragments/header::head}">
 </head>
 <body>
-<div th:replace="~{front/fragments/header::main-menu}">회사 소개</div><br/>
-<img src="https://lh3.googleusercontent.com/a/ACg8ocL4ts7fwFhjCmfuCDAUMFGz49q34rwHTugZgSD4zGJz3NF4p03N=s288-c-no" alt="구글 프로필"/><br/>
+<div th:replace="~{front/fragments/header::main-menu}">회사 소개</div>
+<br/>
+<img alt="자바 건물" style="block-step-size: 600px"
+     src="https://lh3.googleusercontent.com/grass-cs/AABkmLfTFonYsy28iX0zTx-X70cN0OmmngmCah0lhCTg-ylBP1ovk3wgcUjB9lSjaOChtTKwG8Au3HjL9CPwZYDcF7ndWlObfSXWX0U1k1Ew6z9eLzk5ieekoMAn5F2hlaNsQFL2nL4=w408-h725-k-no"/><br/>
+<h1 th:text="${pageTexts.about_desc}">회사 소개</h1>
 </body>
 </html>

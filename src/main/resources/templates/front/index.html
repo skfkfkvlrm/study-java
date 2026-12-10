@@ -4,6 +4,9 @@
 </head>
 <body>
 <div th:replace="~{front/fragments/header::main-menu}"></div>
-<img src="https://img.danuri.io/catalog-image/209/215/013/79819cf9e73e4ebab52de4af89f7357a.jpg?shrink=340:*" alt="아이폰" style="padding: 70px 20px" /><br>
+<img alt="아이폰"
+     src="https://img.danuri.io/catalog-image/209/215/013/79819cf9e73e4ebab52de4af89f7357a.jpg?shrink=340:*"
+     style="block-step-size: 500px"/><br/>
+<h1 th:text="${pageTexts.main_desc}">메인 타이틀</h1>
 </body>
 </html>

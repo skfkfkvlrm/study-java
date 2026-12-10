@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{front/fragments/header::head}">
+</head>
+<body>
+<div th:replace="~{front/fragments/header::main-menu}"></div>
+<img alt="회사 오는길" style="block-step-size: 600px" th:src="@{/cap/java.PNG}"><br/>
+<h1 th:text="${pageTexts.contact_desc}">오시는 길</h1>
+</body>
+</html>

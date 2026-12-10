@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments/header :: head}">
+</head>
+<body>
+<div th:replace="~{admin/fragments/header::top-menu}"></div>
+<br/>
+<div class="right_col">
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>페이지 추가</h2>
+                    <ul class="nav navbar-right panel_toolbox">
+                        <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a></li>
+                        <li><a class="close-link"><i class="fa fa-close"></i></a></li>
+                    </ul>
+                </div>
+                <div class="x_content">
+                    <!--/*@thymesVar id="pageForm" type="com.oraclejava.macboot.admin.form.PageForm"*/-->
+                    <form class="form-horizontal" method="post" th:action="@{/admin/page/addPage}"
+                          th:object="${pageForm}">
+                        <div class="form-group row md-3">
+                            <label class="control-label col-md-12 col-sm-12 col-xs-12">
+                                페이지 제목
+                                <span class="required">*</span>
+                            </label>
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                <label>
+                                    <input class="form-control col-md-7 col-xs-12" required th:field="*{title}"
+                                           type="text"/>
+                                    <span th:errors="*{title}" th:if="${#fields.hasErrors('title')}"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group row md 3">
+                            <label class="control-label col-md-12 col-sm-12 col-xs-12">
+                                페이지 URL
+                                <span class="required">*</span>
+                            </label>
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                <label>
+                                    <input class="form-control col-md-7 col-xs-12" required th:field="*{url}"
+                                           type="text"/>
+                                    <span th:errors="*{url}" th:if="${#fields.hasErrors('url')}"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="control-label col-md-6 col-sm-6 col-xs-12">
+                                <button class="btn btn-success" type="submit">저장</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{admin/fragments/footer::footer}"></div>
+</body>
+</html>

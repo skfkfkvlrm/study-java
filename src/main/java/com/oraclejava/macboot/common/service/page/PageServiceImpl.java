@@ -42,8 +42,8 @@ public class PageServiceImpl implements PageService {
         PageText pageText = new PageText();
         Page page = pageRepository.getReferenceById(pageTextForm.getPageId());
         pageText.setIdentity(pageTextForm.getIdentity());
-        pageText.setContent(pageText.getContent());
-        pageText.setType(pageText.getType());
+        pageText.setContent(pageTextForm.getContent());
+        pageText.setType(pageTextForm.getType());
         pageText.setPage(page);
         pageTextRepository.save(pageText);
     }

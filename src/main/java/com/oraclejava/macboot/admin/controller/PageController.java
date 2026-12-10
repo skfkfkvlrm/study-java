@@ -33,7 +33,8 @@ public class PageController extends AdminAbstractController {
     }
 
     @RequestMapping("/addPage")
-    public String addPage(PageForm pageForm) {
+    public String addPage(PageForm pageForm,  Model model) {
+        model.addAttribute("activeMenu", "page");
         return "/admin/page/addPage";
     }
 
@@ -45,8 +46,8 @@ public class PageController extends AdminAbstractController {
             return "/admin/page/addPage";
         }
         pageService.savePage(pageForm);
-        redirectAttributes.addAttribute("pageUrl", pageForm.getUrl());
-        return redirect("/admin/page/{pageUrl}");
+        redirectAttributes.addAttribute("url", pageForm.getUrl());
+        return redirect("/admin/page/{url}");
     }
 
     @PostMapping("/page/addPageText")
@@ -58,8 +59,8 @@ public class PageController extends AdminAbstractController {
             return "/admin/page";
         }
         pageService.savePageText(pageTextForm);
-        redirectAttributes.addAttribute("pageUrl", page.getUrl());
-        return redirect("/admin/page/{pageUrl}");
+        redirectAttributes.addAttribute("url", page.getUrl());
+        return redirect("/admin/page/{url}");
     }
 
     @PostMapping("/page/editPageText")
@@ -67,8 +68,8 @@ public class PageController extends AdminAbstractController {
                                    @RequestParam Long pageId, RedirectAttributes redirectAttributes) {
         pageService.updatePageText(identity, content);
         Page page = pageRepository.getReferenceById(pageId);
-        redirectAttributes.addAttribute("pageUrl", page.getUrl());
-        return redirect("/admin/page/{pageUrl}");
+        redirectAttributes.addAttribute("url", page.getUrl());
+        return redirect("/admin/page/{url}");
     }
 
     @RequestMapping("/page/{url}")
@@ -80,6 +81,7 @@ public class PageController extends AdminAbstractController {
             pageTextForm.setPageId(page.getId());
             model.addAttribute("page", pageOptional.get());
             model.addAttribute("pageTextForm", pageTextForm);
+            model.addAttribute("activeMenu", "page");
             return "/admin/page/page";
         } else {
             return redirect("/admin/dashboard");

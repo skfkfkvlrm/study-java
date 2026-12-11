@@ -106,7 +106,6 @@
                 <div class="x_content">
                     <form class="form-horizontal" method="post"
                           th:action="@{/admin/page/editPageText}">
-
                         <div class="form-group row mb-3">
                             <label class="control-label col-md-3 col-sm-3 col-xs-12">
                                 컨텐츠 내용:
@@ -141,6 +140,29 @@
                     </ul>
                 </div>
                 <div class="x_content">
+                    <table class="table table-hover">
+                        <thead>
+                        <tr>
+                            <th>아이디</th>
+                            <th>파일명</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="subContent : ${page.pageImages}">
+                            <td>
+                                <a href="#"
+                                   onclick="editPageImage(this); return false;"
+                                   th:data-identity="${subContent.identity}"
+                                   th:data-fileName="${subContent.fileName}"
+                                   th:text="${subContent.identity}"
+                                >id</a>
+                            </td>
+                            <td th:text="${subContent.fileName}">
+                                fileName
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
                     <form class="form-horizontal" enctype="multipart/form-data" method="post"
                           th:action="@{/admin/addPageImage}" th:object="${pageTextForm}">
                         <div class="form-group row md-3">

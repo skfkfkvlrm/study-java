@@ -4,6 +4,7 @@ import com.oraclejava.macboot.admin.form.PageForm;
 import com.oraclejava.macboot.admin.form.PageTextForm;
 import com.oraclejava.macboot.common.service.page.api.PageService;
 import com.oraclejava.macboot.persistence.entity.page.Page;
+import com.oraclejava.macboot.persistence.entity.page.PageImage;
 import com.oraclejava.macboot.persistence.entity.page.PageText;
 import com.oraclejava.macboot.persistence.repository.page.PageRepository;
 import com.oraclejava.macboot.persistence.repository.page.PageTextRepository;
@@ -63,7 +64,18 @@ public class PageServiceImpl implements PageService {
         return pageOptional.map(this::mapPage).orElseGet(Collections::emptyMap);
     }
 
+    @Override
+    public Map<String, String> createPageImageMap(Optional<Page> pageOptional) {
+        return pageOptional.map(this::mapPageImage).orElseGet(Collections::emptyMap);
+    }
+
+    private Map<String, String> mapPageImage(Page page) {
+        return page.getPageImages().stream().collect(Collectors.toMap(PageImage::getIdentity,
+                pt -> pt.getFileName() != null ? pt.getFileName() : ""));
+    }
+
     private Map<String, String> mapPage(Page page) {
-        return page.getPageTexts().stream().collect(Collectors.toMap(PageText::getIdentity,PageText::getContent));
+        return page.getPageTexts().stream().collect(Collectors.toMap(PageText::getIdentity,
+                pt -> pt.getContent() != null ? pt.getContent() : ""));
     }
 }

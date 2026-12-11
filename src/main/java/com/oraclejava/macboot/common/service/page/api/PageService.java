@@ -12,4 +12,5 @@ public interface PageService {
     void savePageText(PageTextForm pageTextForm);
     void updatePageText(String identity, String content);
     Map<String, String> createPageTextMap(Optional<Page> pageOptional);
+    Map<String, String> createPageImageMap(Optional<Page> pageOptional);
 }

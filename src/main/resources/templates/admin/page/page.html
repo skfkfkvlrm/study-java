@@ -9,42 +9,57 @@
         <div class="col-md-12 col-sm-12 col-xs-12">
             <div class="x_panel">
                 <div class="x_title">
-                    <h2 th:text="${page.title}"></h2>
+                    <h2 th:text="|${page.title}(${page.getUrl()})|">
+                    </h2>
                     <ul class="nav navbar-right panel_toolbox">
                         <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a></li>
                         <li><a class="close-link"><i class="fa fa-close"></i></a></li>
                     </ul>
                 </div>
-                <p>서브 텍스트</p>
-                <table class="table table-hover">
-                    <thead>
-                    <tr>
-                        <th>아이디</th>
-                        <th>컨텐츠 타입</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr th:each="subContent : ${page.pageTexts}">
-                        <td>
-                            <a href="#"
-                               onclick="editPageText(this); return false;"
-                               th:data-content="${subContent.content}"
-                               th:data-identity="${subContent.identity}"
-                               th:data-type="${subContent.type}"
-                               th:text="${subContent.identity}"
-                            >desc</a>
-                        </td>
-                        <td th:text="${subContent.type}">
-                            TEXT_BOX
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
+                <div>
+                    <p>서브 텍스트</p>
+                    <table class="table table-hover">
+                        <thead>
+                        <tr>
+                            <th>아이디</th>
+                            <th>컨텐츠 타입</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="subContent : ${page.pageTexts}">
+                            <td>
+                                <a href="#"
+                                   onclick="editPageText(this); return false;"
+                                   th:data-content="${subContent.content}"
+                                   th:data-identity="${subContent.identity}"
+                                   th:data-type="${subContent.type}"
+                                   th:text="${subContent.identity}"
+                                >desc</a>
+                            </td>
+                            <td th:text="${subContent.type}">
+                                TEXT_BOX
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>새로운 컨텐츠 추가</h2>
+                    <ul class="nav navbar-right panel_toolbox">
+                        <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a></li>
+                        <li><a class="close-link"><i class="fa fa-close"></i></a></li>
+                    </ul>
+                </div>
                 <div class="x_content">
-                    <a>새로운 컨텐츠 추가</a>
                     <!--/*@thymesVar id="pageForm" type="com.oraclejava.macboot.admin.form.PageForm"*/-->
-                    <form class="form-horizontal" method="post" th:action="@{/admin/page/addPageText}"
-                          th:object="${pageTextForm}">
+                    <form class="form-horizontal" enctype="multipart/form-data" method="post"
+                          th:action="@{/admin/page/addPageText}" th:object="${pageTextForm}">
                         <div class="form-group row md-3">
                             <label class="control-label col-md-3 col-sm-3 col-xs-3">
                                 아이디:
@@ -72,6 +87,55 @@
                                 </label>
                             </div>
                         </div>
+                        <div class="form-group">
+                            <div class="control-label col-md-6 col-sm-6 col-xs-12">
+                                <input th:field="*{pageId}" type="hidden"/>
+                                <input th:field="*{content}" type="hidden"/>
+                                <button class="btn btn-success" type="submit">저장</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>이미지 추가</h2>
+                    <ul class="nav navbar-right panel_toolbox">
+                        <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a></li>
+                        <li><a class="close-link"><i class="fa fa-close"></i></a></li>
+                    </ul>
+                </div>
+                <div class="x_content">
+                    <form class="form-horizontal" enctype="multipart/form-data" method="post"
+                          th:action="@{/admin/addPageImage}" th:object="${pageTextForm}">
+                        <div class="form-group row md-3">
+                            <label class="control-label col-md-3 col-sm-3 col-xs-3">
+                                아이디:
+                                <span class="required">*</span>
+                            </label>
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                <label>
+                                    <input class="form-control col-md-7 col-xs-12" required th:field="*{identity}"
+                                           type="text"/>
+                                    <span th:errors="*{identity}" th:if="${#fields.hasErrors('identity')}"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <label class="control-label col-md-3 col-sm-3 col-xs-3">
+                            이미지 선택:
+                            <span class="required">*</span>
+                        </label>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label>
+                                <input class="form-control col-md-7 col-xs-12" name="file" required type="file"/>
+                                <span th:errors="*{identity}" th:if="${#fields.hasErrors('identity')}"></span>
+                            </label>
+                        </div>
+                        <input name="pageId" th:value="${page.id}" type="hidden"/>
                         <div class="form-group">
                             <div class="control-label col-md-6 col-sm-6 col-xs-12">
                                 <input th:field="*{pageId}" type="hidden"/>

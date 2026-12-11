@@ -20,7 +20,9 @@ public abstract class FrontAbstractController extends AbstractController {
         Optional<Page> pageOptional = pageRepository.getByUrl(pageIdentity);
         Map<String, String> pageTexts = pageService.createPageTextMap(pageOptional);
         Map<String, String> pageImages = pageService.createPageImageMap(pageOptional);
+        Map<String, String> pageVideos = pageService.createPageVideoMap(pageOptional);
         model.addAttribute("pageTexts", pageTexts);
         model.addAttribute("pageImages", pageImages);
+        model.addAttribute("pageVideos", pageVideos);
     }
 }

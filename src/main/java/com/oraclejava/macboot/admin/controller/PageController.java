@@ -3,6 +3,7 @@ package com.oraclejava.macboot.admin.controller;
 import com.oraclejava.macboot.admin.controller.parent.AdminAbstractController;
 import com.oraclejava.macboot.admin.form.PageForm;
 import com.oraclejava.macboot.admin.form.PageTextForm;
+import com.oraclejava.macboot.admin.form.PageVideoForm;
 import com.oraclejava.macboot.common.service.page.api.PageService;
 import com.oraclejava.macboot.common.service.page.api.StorageService;
 import com.oraclejava.macboot.config.annotation.AdminController;
@@ -85,9 +86,11 @@ public class PageController extends AdminAbstractController {
         if (pageOptional.isPresent()) {
             Page page = pageOptional.get();
             PageTextForm pageTextForm = new PageTextForm();
+            PageVideoForm pageVideoForm = new PageVideoForm();
             pageTextForm.setPageId(page.getId());
             model.addAttribute("page", pageOptional.get());
             model.addAttribute("pageTextForm", pageTextForm);
+            model.addAttribute("pageVideoForm", pageVideoForm);
             model.addAttribute("activeMenu", "page");
             return "/admin/page/page";
         } else {
@@ -113,7 +116,7 @@ public class PageController extends AdminAbstractController {
                                @RequestParam("pageId") Long pageId,
                                RedirectAttributes redirectAttributes) {
         Page page = pageRepository.getReferenceById(pageId);
-        storageService.store(file, identity, page);
+        storageService.storeVideo(file, identity, page);
         redirectAttributes.addAttribute("pageUrl", page.getUrl());
         return redirect("/admin/page/{pageUrl}");
     }

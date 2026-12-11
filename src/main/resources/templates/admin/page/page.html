@@ -259,8 +259,136 @@
             </div>
         </div>
     </div>
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>서브 비디오</h2>
+                    <ul class="nav navbar-right panel_toolbox">
+                        <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a></li>
+                        <li><a class="close-link"><i class="fa fa-close"></i></a></li>
+                    </ul>
+                </div>
+                <div class="x_content">
+                    <table class="table table-hover">
+                        <thead>
+                        <tr>
+                            <th>아이디</th>
+                            <th>파일명</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="subContent : ${page.pageVideos}">
+                            <td>
+                                <a href="#"
+                                   onclick="editPageVideo(this); return false;"
+                                   th:data-identity="${subContent.identity}"
+                                   th:data-fileName="${subContent.fileName}"
+                                   th:text="${subContent.identity}"
+                                >id</a>
+                            </td>
+                            <td th:text="${subContent.fileName}">
+                                fileName
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>새로운 동영상 추가</h2>
+                    <ul class="nav navbar-right panel_toolbox">
+                        <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a></li>
+                        <li><a class="close-link"><i class="fa fa-close"></i></a></li>
+                    </ul>
+                </div>
+                <div class="x_content">
+                    <form class="form-horizontal" enctype="multipart/form-data" method="post"
+                          th:action="@{/admin/addPageVideo}" th:object="${pageVideoForm}">
+                        <div class="form-group row md-3">
+                            <label class="control-label col-md-3 col-sm-3 col-xs-3">
+                                아이디:
+                                <span class="required">*</span>
+                            </label>
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                <label>
+                                    <input class="form-control col-md-7 col-xs-12" required th:field="*{identity}"
+                                           type="text"/>
+                                    <span th:errors="*{identity}" th:if="${#fields.hasErrors('identity')}"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <label class="control-label col-md-3 col-sm-3 col-xs-3">
+                            동영상 선택:
+                            <span class="required">*</span>
+                        </label>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label>
+                                <input class="form-control col-md-7 col-xs-12" name="file" required type="file"/>
+                                <span th:errors="${pageVideoForm.identity}"
+                                      th:if="${#fields.hasErrors('identity')}"></span>
+                            </label>
+                        </div>
+                        <input name="pageId" th:value="${page.id}" type="hidden"/>
+                        <div class="form-group">
+                            <div class="control-label col-md-6 col-sm-6 col-xs-12">
+                                <input th:value="${page.id}" type="hidden" name="pageId"/>
+                                <input th:value="${pageVideoForm.content}" type="hidden" name="content"/>
+                                <button class="btn btn-success" type="submit">저장</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" id="editVideoPanel" style="display: none;">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>동영상 내용</h2>
+                </div>
+                <div class="x_content">
+                    <form class="form-horizontal" enctype="multipart/form-data" method="post"
+                          th:action="@{/admin/addPageVideo}">
+                        <!--기존 동영상 출력-->
+                        <div class="form-group row 3">
+                            <label class="control-label col-md-3">
+                                기존 동영상:
+                            </label>
+                            <div class="col-nd-9">
+                                <video id="currentVideo" style="height: 200px;width: 400px;" controls autoplay muted></video>
+                            </div>
+                        </div>
+                        <!--새로운 이미지 출력-->
+                        <div class="form-group row 3">
+                            <label class="control-label col-md-3">
+                                새로운 동영상:
+                                <span class="required">*</span>
+                            </label>
+                            <div class="col-nd-6">
+                                <input type="file" name="file" required class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <div class="control-label col-md-6 col-sm-6 col-xs-12">
+                                    <input id="editVideoIdentity" name="identity" type="hidden"/>
+                                    <input th:value="${page.id}" name="pageId" type="hidden"/>
+                                    <button class="btn btn-success" type="submit">저장</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-<div th:replace="~{admin/fragments/footer::footer}"></div>
+<!--<div th:replace="~{admin/fragments/footer::footer}"></div>-->
 <script>
     function editPageText(element) {
 
@@ -299,6 +427,19 @@
         document.getElementById("currentImage").src = imageUrl;
         document.getElementById("editImagePanel").style.display = "flex";
         document.getElementById("editImagePanel").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    function editPageVideo(element) {
+        const identity = element.dataset.identity;
+        const videoName = element.dataset.filename;
+        const videoUrl = "/file/video/" + videoName;
+        document.getElementById("editIdentity").value = identity;
+        document.getElementById("currentVideo").src = videoUrl;
+        document.getElementById("editVideoPanel").style.display = "flex";
+        document.getElementById("editVideoPanel").scrollIntoView({
             behavior: "smooth",
             block: "start"
         });

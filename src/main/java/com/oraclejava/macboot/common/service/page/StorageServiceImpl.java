@@ -28,10 +28,13 @@ public class StorageServiceImpl implements StorageService {
     private static final String WORK_VIDEO = "videos";
     private final PageImageRepository pageImageRepository;
     private final PageVideoRepository pageVideoRepository;
-    //    @Value("${upload.work-dir}")
-    private Path uploadPath;
+    private Path uploadImagePath;
+    private Path uploadVideoPath;
     @Value("${upload.work-dir}")
-    private String uploadWorkDir;
+    private String uploadImageWorkDir;
+    @Value("${upload.work-dir}")
+    private String uploadVideoWorkDir;
+
 
     @Autowired
     public StorageServiceImpl(PageImageRepository pageImageRepository, PageVideoRepository pageVideoRepository) {
@@ -41,8 +44,8 @@ public class StorageServiceImpl implements StorageService {
 
     @PostConstruct
     public void init() {
-        this.uploadPath = Paths.get(uploadWorkDir).resolve(WORK_IMAGE);
-        this.uploadPath = Paths.get(uploadWorkDir).resolve(WORK_VIDEO);
+        this.uploadImagePath = Paths.get(uploadImageWorkDir).resolve(WORK_IMAGE);
+        this.uploadVideoPath = Paths.get(uploadVideoWorkDir).resolve(WORK_VIDEO);
     }
 
     @Override
@@ -58,23 +61,15 @@ public class StorageServiceImpl implements StorageService {
         PageImage pageImage = pageImageRepository
                 .getByIdentity(identity)
                 .orElseGet(PageImage::new);
-        PageVideo pageVideo = pageVideoRepository
-                .getByIdentity(identity)
-                .orElseGet(PageVideo::new);
         //pageImage
         pageImage.setFileName(fileName);
         pageImage.setIdentity(identity);
         pageImage.setPage(page);
         pageImageRepository.save(pageImage);
-        //pageVideo
-        pageVideo.setFileName(fileName);
-        pageVideo.setIdentity(identity);
-        pageVideo.setPage(page);
-        pageVideoRepository.save(pageVideo);
         try {
             Files.copy(
                     file.getInputStream(),
-                    uploadPath.resolve(fileName),
+                    uploadImagePath.resolve(fileName),
                     StandardCopyOption.REPLACE_EXISTING
             );
         } catch (IOException e) {
@@ -84,9 +79,51 @@ public class StorageServiceImpl implements StorageService {
     }
 
     @Override
+    public void storeVideo(MultipartFile file, String identity, Page page) {
+        String videoName = StringUtils.cleanPath(file.getOriginalFilename());
+
+        if (file.isEmpty()) {
+            throw new IllegalArgumentException("Upload file is empty!");
+        }
+        if (videoName.contains("..")) {
+            throw new IllegalArgumentException("Invalid file name: " + videoName);
+        }
+        PageVideo pageVideo = pageVideoRepository
+                .getByIdentity(identity)
+                .orElseGet(PageVideo::new);
+        //pageVideo
+        pageVideo.setFileName(videoName);
+        pageVideo.setIdentity(identity);
+        pageVideo.setPage(page);
+        pageVideoRepository.save(pageVideo);
+        try {
+            Files.copy(
+                    file.getInputStream(),
+                    uploadVideoPath.resolve(videoName),
+                    StandardCopyOption.REPLACE_EXISTING
+            );
+        } catch (IOException e) {
+            System.out.println("파일 저장 실패 " + videoName + ", 원인: " + e);
+            throw new RuntimeException("Failed to store file " + e);
+        }
+    }
+
+
+    @Override
     public Resource loadAsResource(String fileName) {
         try {
-            Path file = uploadPath.resolve(fileName);
+            Path file = uploadImagePath.resolve(fileName);
+            return new UrlResource(file.toUri());
+        } catch (MalformedURLException e) {
+            System.out.println("리소스가 로드되지 않았습니다" + e);
+        }
+        return null;
+    }
+
+    @Override
+    public Resource loadVideoAsResource(String fileName) {
+        try {
+            Path file = uploadVideoPath.resolve(fileName);
             return new UrlResource(file.toUri());
         } catch (MalformedURLException e) {
             System.out.println("리소스가 로드되지 않았습니다" + e);

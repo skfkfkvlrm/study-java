@@ -27,4 +27,12 @@ public class FileController {
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + file.getFilename() + "\"")
                 .body(file);
     }
+
+    @GetMapping("/video/{fileName:.+}")
+    public ResponseEntity<Resource> serveVideo(@PathVariable String fileName) {
+        Resource file = storageService.loadVideoAsResource(fileName);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + file.getFilename() + "\"")
+                .body(file);
+    }
 }

@@ -7,11 +7,14 @@ import com.oraclejava.macboot.persistence.repository.page.PageImageRepository;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -64,5 +67,16 @@ public class StorageServiceImpl implements StorageService {
             System.out.println("파일 저장 실패 " + fileName + ", 원인: " + e);
             throw new RuntimeException("Failed to store file " + e);
         }
+    }
+
+    @Override
+    public Resource loadAsResource(String fileName) {
+        try {
+            Path file = uploadPath.resolve(fileName);
+            return new UrlResource(file.toUri());
+        } catch (MalformedURLException e) {
+            System.out.println("리소스가 로드되지 않았습니다" + e);
+        }
+        return null;
     }
 }

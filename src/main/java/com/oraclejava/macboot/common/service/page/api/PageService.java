@@ -13,4 +13,5 @@ public interface PageService {
     void updatePageText(String identity, String content);
     Map<String, String> createPageTextMap(Optional<Page> pageOptional);
     Map<String, String> createPageImageMap(Optional<Page> pageOptional);
+    Map<String, String> createPageVideoMap(Optional<Page> pageOptional);
 }

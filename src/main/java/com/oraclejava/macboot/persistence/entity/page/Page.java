@@ -21,4 +21,6 @@ public class Page {
     private List<PageText> pageTexts = new ArrayList<>();
     @OneToMany(mappedBy = "page")
     private List<PageImage> pageImages = new ArrayList<>();
+    @OneToMany(mappedBy = "page")
+    private List<PageVideo> pageVideos = new ArrayList<>();
 }

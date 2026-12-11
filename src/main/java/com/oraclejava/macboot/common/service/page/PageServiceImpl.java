@@ -6,6 +6,7 @@ import com.oraclejava.macboot.common.service.page.api.PageService;
 import com.oraclejava.macboot.persistence.entity.page.Page;
 import com.oraclejava.macboot.persistence.entity.page.PageImage;
 import com.oraclejava.macboot.persistence.entity.page.PageText;
+import com.oraclejava.macboot.persistence.entity.page.PageVideo;
 import com.oraclejava.macboot.persistence.repository.page.PageRepository;
 import com.oraclejava.macboot.persistence.repository.page.PageTextRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -69,9 +70,19 @@ public class PageServiceImpl implements PageService {
         return pageOptional.map(this::mapPageImage).orElseGet(Collections::emptyMap);
     }
 
+    @Override
+    public Map<String, String> createPageVideoMap(Optional<Page> pageOptional) {
+        return pageOptional.map(this::mapPageVideo).orElseGet(Collections::emptyMap);
+    }
+
+    private Map<String, String> mapPageVideo(Page page) {
+        return page.getPageVideos().stream().collect(Collectors.toMap(PageVideo::getIdentity,
+                pv -> pv.getFileName() != null ? pv.getFileName(): ""));
+    }
+
     private Map<String, String> mapPageImage(Page page) {
         return page.getPageImages().stream().collect(Collectors.toMap(PageImage::getIdentity,
-                pt -> pt.getFileName() != null ? pt.getFileName() : ""));
+                pi -> pi.getFileName() != null ? pi.getFileName() : ""));
     }
 
     private Map<String, String> mapPage(Page page) {

@@ -591,6 +591,9 @@ body .container.body .right_col {
 .top_nav .nav .open > a:hover {
     background: #D9DEE4
 }
+.right_col {
+    padding-bottom: 80px;
+}
 
 body {
     color: #73879C;

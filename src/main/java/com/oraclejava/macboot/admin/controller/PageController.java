@@ -106,4 +106,15 @@ public class PageController extends AdminAbstractController {
 
         return redirect("/admin/page/{pageUrl}");
     }
+
+    @PostMapping("/addPageVideo")
+    public String addPageVideo(@RequestParam("file") MultipartFile file,
+                               @RequestParam("identity") String identity,
+                               @RequestParam("pageId") Long pageId,
+                               RedirectAttributes redirectAttributes) {
+        Page page = pageRepository.getReferenceById(pageId);
+        storageService.store(file, identity, page);
+        redirectAttributes.addAttribute("pageUrl", page.getUrl());
+        return redirect("/admin/page/{pageUrl}");
+    }
 }

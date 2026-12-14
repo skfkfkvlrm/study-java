@@ -2,19 +2,70 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{front/fragments/header::head}">
 </head>
-<body>
-<!--<div th:replace="~{front/fragments/header::main-menu}"></div>-->
-<form method="post" th:action="@{/login}">
-    <div th:if="${param.error}">
-        아이니 또는 비밀번호를 확인하세요
-    </div>
-    <input name="username" placeholder="아이디를 입력해주세요"
-           required type="text"/><br/>
-    <input name="password" placeholder="비밀번호를 입력해주세요"
-           required type="password"/><br/>
-    <button type="submit">
-        로그인
-    </button>
-</form>
+<body class="min-h-screen flex items-center justify-center bg-gray-100">
+<div th:attr="x-data=|{form: '${form != null ? form : 'login'}'}|"
+     class="w-full max-w-md bg-white p-8 rounded-lg shadow-lg">
+    <section x-show="form === 'login'">
+        <h1 class="text-2xl font-semibold text-center mb-6">로그인</h1>
+        <form method="post" th:action="@{/login}" class="space-y-4">
+            <div th:if="${param.error}" class="text-red-600 text-sm">
+                아이디 또는 비밀번호를 확인하세요
+            </div>
+            <div th:if="${param.logout}" class="text-green-600 text-sm">
+                로그아웃 되었습니다
+            </div>
+            <label>
+                <input name="username" placeholder="아이디를 입력해주세요"
+                       required type="text"
+                       class="w-full px-3 py-2 border rounded focus:outline-none focus:ring focus:ring-indigo-200"/><br/>
+            </label><br/>
+            <label>
+                <input name="password" placeholder="비밀번호를 입력해주세요"
+                       required type="password"
+                       class="w-full px-3 py-2 border rounded focus:outline-none focus:ring focus:ring-indigo-200"/><br/>
+            </label><br/>
+            <button type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded">
+                로그인
+            </button>
+            <div class="flex justify-between text-sm mt-3">
+                <a href="#" @click.prevent="form='register'" class="text-indigo-600 hover:underline">회원가입</a>
+            </div>
+        </form>
+    </section>
+    <section x-show="form === 'register'" x-cloak>
+        <h1 class="text-2xl font-semibold text-center mb-6">회원가입</h1>
+        <form method="post" th:action="@{/register}" class="space-y-4">
+            <label>
+                <input name="username" placeholder="사용자명을 입력해주세요"
+                       required type="text"
+                       class="w-full px-3 py-2 border rounded focus:outline-none focus:ring focus:ring-indigo-200"/><br/>
+            </label><br/>
+            <label>
+                <input name="email" placeholder="이메일을 입력해주세요"
+                       required type="email"
+                       class="w-full px-3 py-2 border rounded focus:outline-none focus:ring focus:ring-indigo-200"/><br/>
+            </label><br/>
+            <label>
+                <input name="password" placeholder="비밀번호를 입력해주세요"
+                       required type="password"
+                       class="w-full px-3 py-2 border rounded focus:outline-none focus:ring focus:ring-indigo-200"/><br/>
+            </label><br/>
+            <label>
+                <input name="password-confirm" placeholder="다시 비밀번호를 입력해주세요"
+                       required type="password"
+                       class="w-full px-3 py-2 border rounded focus:outline-none focus:ring focus:ring-indigo-200"/><br/>
+            </label><br/>
+            <button type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded">
+                회원가입
+            </button>
+            <p class="text-center text-sm mt-3">
+                이미 회원이십니까?
+                <a href="#" @click.prevent="form='login'" class="text-indigo-600 hover:underline">로그인</a>
+            </p>
+        </form>
+    </section>
+</div>
 </body>
 </html>

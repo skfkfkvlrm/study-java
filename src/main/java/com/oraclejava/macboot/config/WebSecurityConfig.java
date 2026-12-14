@@ -77,12 +77,12 @@ public class WebSecurityConfig {
 
     private AuthenticationSuccessHandler loginSuccessHandler() {
         return (request, response, authentication) -> {
-            boolean isAdmin = authentication.getAuthorities().stream().anyMatch(grantedAuthority ->
-                    grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
+            boolean isAdmin = authentication.getAuthorities().stream().anyMatch(auth ->
+                    auth.getAuthority().equals("ROLE_ADMIN"));
             if (isAdmin){
-                response.sendRedirect("/admin");
+                response.sendRedirect(request.getContextPath() + "/admin"); //gpt 추천인데 경로 보안 괜찮은건가?
             }else {
-                response.sendRedirect("/");
+                response.sendRedirect(request.getContextPath() + "/");
             }
         };
     }

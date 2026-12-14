@@ -3,7 +3,8 @@
 <head th:replace="~{front/fragments/header::head}">
 </head>
 <body class="min-h-screen flex items-center justify-center bg-gray-100">
-<div th:attr="x-data=|{form: '${form != null ? form : 'login'}'}|"
+<div th:data-form="${form ?: 'login'}"
+     x-data="{ form: $el.dataset.form }"
      class="w-full max-w-md bg-white p-8 rounded-lg shadow-lg">
     <section x-show="form === 'login'">
         <h1 class="text-2xl font-semibold text-center mb-6">로그인</h1>

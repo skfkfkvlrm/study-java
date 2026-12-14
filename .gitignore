@@ -1,6 +1,7 @@
 HELP.md
 .gradle
 .docs
+work/
 src/main/resources/static/images/
 build/
 !gradle/wrapper/gradle-wrapper.jar

@@ -180,6 +180,7 @@
                     </ul>
                 </div>
                 <div class="x_content">
+                    <!--/*@thymesVar id="pageTextForm" type="com.oraclejava.macboot.admin.form.PageTextForm"*/-->
                     <form class="form-horizontal" enctype="multipart/form-data" method="post"
                           th:action="@{/admin/addPageImage}" th:object="${pageTextForm}">
                         <div class="form-group row md-3">
@@ -308,6 +309,7 @@
                     </ul>
                 </div>
                 <div class="x_content">
+                    <!--/*@thymesVar id="pageVideoForm" type="com.oraclejava.macboot.admin.form.PageVideoForm"*/-->
                     <form class="form-horizontal" enctype="multipart/form-data" method="post"
                           th:action="@{/admin/addPageVideo}" th:object="${pageVideoForm}">
                         <div class="form-group row md-3">
@@ -362,7 +364,8 @@
                                 기존 동영상:
                             </label>
                             <div class="col-nd-9">
-                                <video id="currentVideo" style="height: 200px;width: 400px;" controls autoplay muted></video>
+                                <video id="currentVideo" style="height: 200px;width: 400px;" controls autoplay muted
+                                       playsinline loop></video>
                             </div>
                         </div>
                         <!--새로운 이미지 출력-->

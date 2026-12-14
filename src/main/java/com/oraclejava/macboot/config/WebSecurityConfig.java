@@ -44,6 +44,7 @@ public class WebSecurityConfig {
                         .anyRequest().permitAll())
                 .formLogin(formLogin -> formLogin
                         .loginPage("/login")
+//                        .defaultSuccessUrl("/admin", true)
                         .successHandler(loginSuccessHandler())
                         .permitAll())
                 .logout(LogoutConfigurer::permitAll)

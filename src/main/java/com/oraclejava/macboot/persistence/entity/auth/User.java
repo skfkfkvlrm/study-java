@@ -18,6 +18,10 @@ public class User {
     private String lastName;
     private boolean active;
     @ManyToMany
-    @JoinTable(name = "USER_ROLES")
+    @JoinTable(
+            name = "user_roles",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "roles_id")
+    )
     private Set<Role> roles;
 }

@@ -1,17 +1,17 @@
 package com.oraclejava.macboot.common.controller;
 
 import com.oraclejava.macboot.admin.form.RegisterForm;
+import com.oraclejava.macboot.common.controller.AbstractController;
 import com.oraclejava.macboot.common.service.auth.api.RegisterService;
-import com.oraclejava.macboot.config.annotation.FrontController;
-import com.oraclejava.macboot.front.controller.parent.FrontAbstractController;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.PostMapping;
 
-@FrontController
-public class RegisterController extends FrontAbstractController {
+@Controller
+public class RegisterController extends AbstractController {
     private final RegisterService registerService;
 
     @Autowired

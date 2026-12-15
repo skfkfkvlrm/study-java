@@ -1,11 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{admin/fragments/header :: head}">
-    <meta charset="UTF-8">
 </head>
 <body>
-<div th:replace="~{admin/fragments/header::top-menu}"></div>dashboard<br/>
-<img src="https://www.google.com/logos/doodles/2026/seasonal-holidays-2026-6753651837111024.2-law.gif" alt="구글 로고">
-<div th:replace="~{admin/fragments/footer::footer}"></div>
+<div class="admin-layout">
+    <div th:replace="~{admin/fragments/header :: sidebar}"></div>
+
+    <div class="admin-main">
+        <!-- 상단 메뉴 -->
+        <div th:replace="~{admin/fragments/header :: top-menu}">
+        </div>
+        dashboard <br>
+        <img src="https://www.google.com/logos/doodles/2026/seasonal-holidays-2026-6753651837111024.2-law.gif" alt="구글 로고">
+    </div>
+</div>
+<div th:replace="~{admin/fragments/footer :: footer}"></div>
+
 </body>
 </html>

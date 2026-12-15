@@ -4,43 +4,51 @@
     <meta charset="UTF-8">
 </head>
 <body>
-<div th:replace="~{admin/fragments/header::top-menu}"></div><br/>
-<div class="right_col">
-    <div class="row">
-        <div class="col-md-12 col-sm-12 col-xs-12">
-            <div class="x_panel">
-                <div class="x_title">
-                    <h2>공지 목록</h2>
-                    <ul class="nav navbar-right panel_toolbox">
-                        <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a></li>
-                        <li><a class="close-link"><i class="fa fa-close"></i></a></li>
-                    </ul>
-                </div>
-                <div class="x_content">
-                    <div class="table-responsive">
-                        <table class="table table-striped">
-                            <thead>
-                            <tr class="heading">
-                                <th>순번</th>
-                                <th>공지 메시지</th>
-                                <th>처리</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr class="even" th:each="notification:${notifications}">
-                                <td>
-                                    <span th:text="${notification.id}">1</span>
-                                </td>
-                                <td>
-                                    <span th:text="${notification.message}">싸다싸</span>
-                                </td>                                <td>
-                                    <a th:href="@{/admin/notification/delete(notificationId=${notification.id})}">
-                                        <i class="fa fa-trash"></i>삭제
-                                    </a>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
+<div class="admin-layout">
+    <div th:replace="~{admin/fragments/header :: sidebar}"></div>
+
+    <div class="admin-main">
+        <!-- 상단 메뉴 -->
+        <div th:replace="~{admin/fragments/header :: top-menu}"></div>
+        <div class="right_col">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2>공지 목록</h2>
+                            <ul class="nav navbar-right panel_toolbox">
+                                <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a></li>
+                                <li><a class="close-link"><i class="fa fa-close"></i></a></li>
+                            </ul>
+                        </div>
+                        <div class="x_content">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                    <tr class="heading">
+                                        <th>순번</th>
+                                        <th>공지 메시지</th>
+                                        <th>처리</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr class="even" th:each="notification:${notifications}">
+                                        <td>
+                                            <span th:text="${notification.id}">1</span>
+                                        </td>
+                                        <td>
+                                            <span th:text="${notification.message}">싸다싸</span>
+                                        </td>
+                                        <td>
+                                            <a th:href="@{/admin/notification/delete(notificationId=${notification.id})}">
+                                                <i class="fa fa-trash"></i>삭제
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

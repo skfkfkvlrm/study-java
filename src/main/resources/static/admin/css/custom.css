@@ -5079,3 +5079,47 @@ table thead .checkbox.radio { margin-top:-7px;margin-top:-21px; }
     color: red;
     font-size: 15px;
 }
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    align-items: flex-start;
+}
+
+/* 왼쪽 메뉴 */
+.admin-sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    background-color: #2A3F54;
+}
+
+/* 오른쪽 영역 */
+.admin-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 상단 로그인 메뉴 */
+.admin-topbar {
+    padding: 12px 20px;
+    background-color: #ededed;
+    border-bottom: 1px solid #d9dee4;
+}
+
+/* 실제 컨텐츠 */
+.admin-content {
+    padding: 20px;
+}
+
+/* 왼쪽 메뉴 항목 */
+.admin-sidebar .side-menu {
+    display: block;
+}
+
+.admin-sidebar .child_menu.show {
+    display: block;
+}

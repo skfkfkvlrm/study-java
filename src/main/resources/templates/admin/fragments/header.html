@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:fragment="head">
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -17,71 +18,81 @@
 <br/>
 <div class="container body">
     <div class="main_container">
-        <div class="col-md-3 left_col" th:fragment="top-menu">
-            <div class="left_col scroll-view">
-                <div class="navbar nav_title" style="border: 0;">
-                    <a class="site_title" th:href="@{/admin/dashboard}">
-                        <i class="fa fa-user"></i>
-                        <span>관리자 홈</span>
-                    </a>
+        <div th:fragment="sidebar" class="admin-sidebar">
+            <div class="navbar nav_title" style="border: 0;">
+                <a th:href="@{/admin/dashboard}" class="site_title">
+                    <i class="fa fa-user"></i>
+                    <span>관리자 홈</span>
+                </a>
+            </div>
+            <div class="clearfix"></div>
+            <br/>
+            <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
+                <div class="menu_section">
+                    <h3>Contents</h3>
+                    <ul class="nav side-menu">
+                        <li>
+                            <a data-bs-toggle="collapse"
+                               href="#pageMenu">
+                                <i class="fa fa-edit"></i>
+                                페이지 관리
+                                <span class="fa fa-chevron-down"></span>
+                            </a>
+                            <ul class="nav child_menu collapse" id="pageMenu"
+                                th:classappend="${activeMenu == 'page'} ? 'show' : ''">
+                                <li th:each="page : ${pages}">
+                                    <a th:href="@{'/admin/page/' + ${page.url}}" th:text="${page.title}"></a>
+                                </li>
+                                <li><a th:href="@{/admin/addPage}">페이지 추가</a></li>
+                            </ul>
+                        </li>
+                    </ul>
                 </div>
-                <div class="clearfix"></div>
-                <br/>
-                <div class="main_menu_side hidden-print main_menu" id="sidebar-menu">
-                    <div class="menu_section">
-                        <h3>Contents</h3>
-                        <ul class="nav side-menu">
-                            <li>
-                                <a data-bs-toggle="collapse" href="#pageMenu">
-                                    <i class="fa fa-desktop"></i>
-                                    <span class="fa fa-chevron-down"></span>
-                                    페이지 관리
-                                </a>
-                                <ul class="nav child_menu collapse" id="pageMenu"
-                                    th:classappend="${activeMenu == 'page'} ? 'show' : ''">
-                                    <li th:each="page : ${pages}">
-                                        <a th:href="@{'/admin/page/' + ${page.url}}" th:text="${page.title}"></a>
-                                    </li>
-                                    <li><a th:href="@{/admin/addPage}">페이지 추가</a></li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="menu_section">
-                        <h3>Mac shop</h3>
-                        <ul class="nav side-menu">
-                            <li>
-                                <a data-bs-toggle="collapse" href="#productMenu">
-                                    <i class="fa fa-cube"></i>
-                                    <span class="fa fa-chevron-down"></span>
-                                    제품 관리
-                                </a>
-                                <ul class="nav child_menu collapse" id="productMenu"
-                                    th:classappend="${activeMenu == 'product'} ? 'show' : ''">
-                                    <li><a th:href="@{/admin/product/all}">목록</a></li>
-                                    <li><a th:href="@{/admin/product/addProduct}">제품 추가</a></li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="menu_section">
-                        <h3>Notifications</h3>
-                        <ul class="nav side-menu">
-                            <li>
-                                <a data-bs-toggle="collapse" href="#notificationMenu">
-                                    <i class="fa fa-desktop"></i>
-                                    <span class="fa fa-chevron-down"></span>
-                                    공지 관리
-                                </a>
-                                <ul class="nav child_menu collapse" id="notificationMenu"
-                                    th:classappend="${activeMenu == 'notification'} ? 'show' : ''">
-                                    <li><a th:href="@{/admin/notification/all}">목록</a></li>
-                                    <li><a th:href="@{/admin/notification/addNoti}">공지 추가</a></li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
+                <div class="menu_section">
+                    <h3>Mac Shop</h3>
+                    <ul class="nav side-menu">
+                        <li>
+                            <a data-bs-toggle="collapse"
+                               href="#productMenu">
+                                <i class="fa fa-cube"></i>
+                                제품 관리
+                                <span class="fa fa-chevron-down"></span>
+                            </a>
+                            <ul class="nav child_menu collapse" id="productMenu"
+                                th:classappend="${activeMenu == 'product'} ? 'show' : ''">
+                                <li><a th:href="@{/admin/product/all}">목록</a></li>
+                                <li><a th:href="@{/admin/product/addProduct}">제품 추가</a></li>
+                            </ul>
+                        </li>
+                    </ul>
                 </div>
+                <div class="menu_section">
+                    <h3>System</h3>
+                    <ul class="nav side-menu">
+                        <li>
+                            <a data-bs-toggle="collapse"
+                               href="#notiMenu">
+                                <i class="fa fa-desktop"></i>
+                                공지 사항
+                                <span class="fa fa-chevron-down"></span>
+                            </a>
+                            <ul class="nav child_menu collapse" id="notiMenu"
+                                th:classappend="${activeMenu == 'noti'} ? 'show' : ''">
+                                <li><a th:href="@{/admin/notification/all}">목록</a></li>
+                                <li><a th:href="@{/admin/notification/addNoti}">추가</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div th:fragment="top-menu" class="admin-topbar">
+            <div class="col text-end" sec:authorize="isAuthenticated()">
+
+                <span sec:authentication="name"></span>님 환영합니다.
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit">로그아웃</button>
+                </form>
             </div>
         </div>
     </div>

@@ -1,9 +1,9 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/dbmacboot
-    username: macboot
-    password: macboot1234
+    url: jdbc:mysql://database-1.cx2qwew0w87m.ap-northeast-2.rds.amazonaws.com:3306/macboot
+    username: admin
+    password: mfmf135llch
   jpa:
     hibernate:
       ddl-auto: none
@@ -15,4 +15,4 @@ spring:
       max-file-size: 20MB
       max-request-size: 20MB
 upload:
-  work-dir: work
+  work-dir: /home/ubuntu/work
